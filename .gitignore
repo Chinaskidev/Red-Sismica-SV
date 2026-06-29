@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+dist/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Turbo
+.turbo/
+
+# Prisma client generado
+apps/api/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Plan local
+PLAN.md

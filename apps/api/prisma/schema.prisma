@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+}
+
+model Reporte {
+  id              String         @id @default(cuid())
+  creadoEn        DateTime       @default(now()) @map("creado_en")
+  actualizadoEn   DateTime       @updatedAt @map("actualizado_en")
+
+  lat             Float?
+  lng             Float?
+  textoUbicacion  String?        @map("texto_ubicacion")
+
+  tipo            TipoNecesidad
+  descripcion     String?
+  cantidadPersonas Int?          @map("cantidad_personas")
+  estado          EstadoReporte  @default(ACTIVO)
+  fuente          FuenteReporte  @default(WEB)
+
+  telefono        String?
+  hashIp          String?        @map("hash_ip")
+
+  @@index([estado])
+  @@index([tipo])
+  @@index([creadoEn])
+  @@map("reportes")
+}
+
+enum TipoNecesidad {
+  ATRAPADO
+  MEDICO
+  AGUA
+  COMIDA
+  REFUGIO
+  DESAPARECIDO
+  OTRO
+
+  @@map("tipo_necesidad")
+}
+
+enum EstadoReporte {
+  ACTIVO
+  EN_ATENCION
+  RESUELTO
+
+  @@map("estado_reporte")
+}
+
+enum FuenteReporte {
+  WEB
+  SMS
+
+  @@map("fuente_reporte")
+}
