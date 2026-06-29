@@ -43,7 +43,6 @@ export class ReportesService {
     return {
       id: true,
       creadoEn: true,
-      actualizadoEn: true,
       lat: true,
       lng: true,
       textoUbicacion: true,

@@ -1,4 +1,4 @@
-import { IsEnum, IsOptional, IsString } from "class-validator";
+import { IsDateString, IsEnum, IsOptional, IsString } from "class-validator";
 import { TipoNecesidad, EstadoReporte } from "@sismos-sv/types";
 
 export class FiltroReportesDto {
@@ -12,6 +12,6 @@ export class FiltroReportesDto {
   estado?: EstadoReporte
 
   @IsOptional()
-  @IsString()
+  @IsDateString()
   desde?: string
 }

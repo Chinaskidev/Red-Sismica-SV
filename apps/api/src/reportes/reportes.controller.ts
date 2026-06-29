@@ -5,11 +5,11 @@ import { FiltroReportesDto } from './dto/filtro-reportes.dto'
 import { RateLimitGuard } from '../guards/rate-limit.guard'
 
 @Controller('reportes')
-@UseGuards(RateLimitGuard)
 export class ReportesController {
-  constructor(private readonly reportesService: ReportesService) {}
+  constructor(private readonly reportesService: ReportesService) { }
 
   @Post()
+  @UseGuards(RateLimitGuard)
   async crear(
     @Body() dto: CrearReporteDto,
     @Ip() ip: string
