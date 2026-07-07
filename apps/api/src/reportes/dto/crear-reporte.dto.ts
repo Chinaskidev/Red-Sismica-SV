@@ -3,7 +3,7 @@ import {
   IsInt,
   IsNumber,
   IsOptional,
-  IsPhoneNumber,
+  Matches,
   IsString,
   Max,
   MaxLength,
@@ -32,7 +32,7 @@ export class CrearReporteDto {
   textoUbicacion?: string
 
   @IsEnum(TipoNecesidad)
-  tipo: TipoNecesidad
+  tipo!: TipoNecesidad
 
   @IsOptional()
   @IsString()
@@ -47,7 +47,13 @@ export class CrearReporteDto {
   cantidadPersonas?: number
 
   @IsOptional()
-  @IsPhoneNumber()
+  @IsString()
+  @Transform(({ value }) =>
+    typeof value === 'string' ? value.replace(/[\s\-()]/g, '') : value
+  )
+  @Matches(/^(\+503)?[267]\d{7}$/, {
+    message: 'Teléfono inválido: se esperan 8 dígitos de El Salvador',
+  })
   telefono?: string
 
 }
