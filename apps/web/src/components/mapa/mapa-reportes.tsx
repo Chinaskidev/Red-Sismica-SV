@@ -6,6 +6,15 @@ import { useReportesEnVivo } from "@/hooks/use-reportes-en-vivo";
 import { crearIcono } from "./marcador-reporte";
 import { PanelFiltros, type FiltroActivo } from "./panel-filtros";
 
+function escaparHtml(texto: string): string {
+  return texto
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
 const CENTRO_DEFAULT: [number, number] = [13.7942, -88.8965];
 const ZOOM_DEFAULT = 9;
 
@@ -15,7 +24,7 @@ export default function MapaReportes() {
   const capaMarcadoresRef = useRef<L.LayerGroup | null>(null);
   const [filtro, setFiltro] = useState<FiltroActivo>({});
 
-  const { reportes, cargando } = useReportesEnVivo();
+  const { reportes, cargando, error } = useReportesEnVivo();
 
   useEffect(() => {
     if (!contenedorRef.current || mapaRef.current) return;
@@ -65,10 +74,10 @@ export default function MapaReportes() {
       const popup = [
         `<strong>${reporte.tipo}</strong>`,
         `<span>Estado: ${reporte.estado}</span>`,
-        reporte.textoUbicacion && `<span>📍 ${reporte.textoUbicacion}</span>`,
-        reporte.descripcion && `<span>${reporte.descripcion}</span>`,
+        reporte.textoUbicacion && `<span>📍 ${escaparHtml(reporte.textoUbicacion)}</span>`,
+        reporte.descripcion && `<span>${escaparHtml(reporte.descripcion)}</span>`,
         reporte.cantidadPersonas &&
-          `<span>Personas: ${reporte.cantidadPersonas}</span>`,
+        `<span>Personas: ${reporte.cantidadPersonas}</span>`,
         `<span class="text-xs text-zinc-400">${new Date(
           reporte.creadoEn
         ).toLocaleString("es-SV")}</span>`,
@@ -92,6 +101,13 @@ export default function MapaReportes() {
       {cargando && (
         <div className="absolute inset-0 z-[999] flex items-center justify-center bg-zinc-950/60">
           <p className="text-zinc-300">Cargando reportes...</p>
+        </div>
+      )}
+
+      {error && (
+        <div className="absolute bottom-3 left-3 right-3 z-[1000] rounded-lg border border-amber-500/50 bg-amber-500/10 p-3 text-sm text-amber-400">
+          No se pudieron cargar los reportes. Verificá tu conexión — los nuevos
+          reportes seguirán apareciendo en vivo.
         </div>
       )}
     </div>
