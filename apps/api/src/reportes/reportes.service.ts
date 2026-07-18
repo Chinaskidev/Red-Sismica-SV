@@ -27,6 +27,19 @@ export class ReportesService {
       throw new InternalServerErrorException('No se pudo guardar el reporte')
     }
   }
+
+  async crearDesdeSms(dto: CrearReporteDto) {
+    try {
+      return await this.prisma.reporte.create({
+        data: { ...dto, fuente: FuenteReporte.SMS },
+        select: this.seleccionPublica(),
+      })
+    } catch (error) {
+      this.logger.error('Error al crear reporte desde SMS', { error, tipo: dto.tipo, telefono: dto.telefono })
+      throw new InternalServerErrorException('No se pudo guardar el reporte')
+    }
+  }
+
   async obtenerTodos(filtro: FiltroReportesDto) {
     return this.prisma.reporte.findMany({
       where: {
@@ -39,6 +52,7 @@ export class ReportesService {
       take: 500,
     })
   }
+
   private seleccionPublica() {
     return {
       id: true,
